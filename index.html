@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Efraty Studio</title>
+<meta name="description" content="Efraty Studio · עריכת וידאו, מושן גרפיק ופרסומות AI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&family=Urbanist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c18; --bg2:#0e1122; --card:#12152a; --card2:#171b35;
+  --line:rgba(255,255,255,.07);
+  --t1:#f4f5f2; --t2:#c9ccd6; --t3:#9196a6; --t4:#6b7080;
+  --blue:#4c7dff; --violet:#a855f7; --sky:#7cc8ff;
+  --glow-a:rgba(76,125,255,.55); --glow-b:rgba(168,85,247,.5);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font:"Urbanist","Heebo",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--t2);font-family:var(--font);font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--t3);text-transform:uppercase;font-weight:500}
+.eyebrow i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sky);margin-inline-end:10px;vertical-align:2px;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- glowing buttons: a white light streak travels around the rim ---------- */
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.gbtn,.ghost{position:relative;display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:99px;font-size:14px;font-weight:500;color:var(--t1);isolation:isolate;transition:translate .45s var(--ease),scale .12s,background .45s var(--ease);letter-spacing:.02em;white-space:nowrap}
+.gbtn{background:#141830}
+.ghost{background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+.gbtn::before,.ghost::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--a),rgba(255,255,255,.75) 0deg,rgba(255,255,255,0) 60deg,rgba(255,255,255,0) 300deg,rgba(255,255,255,.75) 360deg),rgba(255,255,255,.1);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3s linear infinite}
+.ghost::before{background:conic-gradient(from var(--a),rgba(255,255,255,.5) 0deg,rgba(255,255,255,0) 55deg,rgba(255,255,255,0) 305deg,rgba(255,255,255,.5) 360deg),rgba(255,255,255,.12);animation-duration:4.5s}
+.gbtn::after,.ghost::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(85% 120% at 50% 120%,rgba(255,255,255,.22),rgba(255,255,255,0));opacity:0;transition:opacity 1s}
+.gbtn{box-shadow:0 0 46px -4px rgba(110,100,255,.55),0 0 18px -6px rgba(168,85,247,.6)}
+.gbtn:hover{box-shadow:0 0 60px -2px rgba(110,100,255,.7),0 0 22px -4px rgba(168,85,247,.75)}
+.gbtn:hover::after,.ghost:hover::after{opacity:.8}
+.gbtn:hover,.ghost:hover{translate:0 -2px}
+.gbtn:active,.ghost:active{scale:.97}
+.gbtn.small{padding:10px 20px;font-size:13px}
+.ghost svg{width:14px;height:14px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset-inline:0;top:0;z-index:50;transition:background .5s var(--ease),backdrop-filter .5s}
+.nav.solid{background:rgba(10,12,24,.72);backdrop-filter:blur(18px) saturate(120%)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav .logo img{height:30px;width:auto}
+.links{position:relative;display:flex;gap:4px;padding:5px;border-radius:99px}
+.links a{position:relative;z-index:1;padding:8px 16px;border-radius:99px;font-size:14px;letter-spacing:.01em;color:var(--t2);transition:color .3s}
+.links a.on{color:var(--t1)}
+.drop{position:absolute;top:5px;bottom:5px;border-radius:99px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);opacity:0;transition:opacity .3s}
+.burger{display:none;width:42px;height:42px;border-radius:99px;background:rgba(255,255,255,.06)}
+.burger span{display:block;width:18px;height:1.5px;background:var(--t1);margin:4px auto;border-radius:2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(to top,var(--bg) 2%,rgba(10,12,24,.6) 30%,rgba(10,12,24,.5) 60%,rgba(10,12,24,.75) 100%),
+  radial-gradient(70% 60% at 85% 100%,rgba(76,125,255,.22),transparent 70%),
+  radial-gradient(60% 50% at 10% 90%,rgba(168,85,247,.18),transparent 70%)}
+.hero .wrap{flex:1;display:flex;flex-direction:column;padding:96px 0 40px}
+.hero-main{flex:1;display:flex;flex-direction:column;justify-content:center;direction:ltr;align-items:flex-start;text-align:left;padding:0 clamp(0px,7vw,120px)}
+.hero-main .eyebrow{direction:ltr;letter-spacing:.32em;color:var(--t1);text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.hero-main h1{text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero-main .cta{justify-content:flex-start}
+.hero h1{direction:ltr;font-family:"Urbanist",sans-serif;font-size:clamp(40px,6.4vw,84px);line-height:1.02;font-weight:600;color:var(--t1);letter-spacing:-.025em;margin:18px 0 34px}
+.hero h1 span{display:block;font-weight:300;color:var(--t2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.logos{margin-top:28px;padding-top:26px;border-top:1px solid var(--line)}
+/* logo strip: an endless row that drifts slowly; the edges fade out; hover pauses it */
+.marquee{overflow:hidden;direction:ltr;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.track{display:flex;width:max-content;animation:marq 48s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.set{display:flex;align-items:center;gap:clamp(44px,5vw,76px);padding-inline-end:clamp(44px,5vw,76px)}
+.set img{height:var(--h);width:auto;opacity:.55;transition:opacity .45s var(--ease);user-select:none}
+.set img:hover{opacity:.95}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- statement ---------- */
+.statement{padding:clamp(90px,14vw,170px) 0}
+.statement p{font-size:clamp(24px,3.2vw,38px);line-height:1.35;font-weight:300;color:var(--t2);max-width:900px}
+.statement p b{font-weight:600;color:var(--t1)}
+
+/* ---------- ambient glow (colours taken from the picture) ---------- */
+.amb{position:relative;isolation:isolate}
+.glow{position:absolute;inset:-7% -4%;width:108%;height:114%;z-index:-1;filter:blur(80px) saturate(1.7) brightness(1.15);opacity:.85;border-radius:80px;pointer-events:none}
+@media (max-width:900px){.glow{filter:blur(40px) saturate(1.6);opacity:.6}}
+
+/* ---------- featured ---------- */
+.featured{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:16/8;min-height:380px;background:#000;box-shadow:0 20px 50px -30px rgba(0,0,0,.6)}
+.featured img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease)}
+.featured:hover img{scale:1.03}
+.featured::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(5,6,14,.85),rgba(5,6,14,.2) 65%)}
+.featured .in{position:absolute;inset-block-end:0;inset-inline-start:0;z-index:1;padding:clamp(24px,4vw,52px);max-width:620px}
+.featured h2{font-size:clamp(28px,3.6vw,46px);line-height:1.1;font-weight:600;color:var(--t1);margin:12px 0 8px}
+.featured h2 span{display:block;font-weight:300}
+.featured p{color:var(--t2);font-size:14px;margin-bottom:22px}
+.featured iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+
+/* ---------- section head ---------- */
+.sec{padding:clamp(90px,12vw,150px) 0 0}
+.head{text-align:center;margin-bottom:56px}
+.head h2{font-size:clamp(32px,4.2vw,52px);font-weight:600;color:var(--t1);letter-spacing:-.015em;margin:14px 0 8px;line-height:1.1}
+.head p{color:var(--t3)}
+
+/* ---------- services ---------- */
+.svc{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:start}
+.tabs{position:relative;display:flex;flex-direction:column;gap:4px}
+.tabs button{position:relative;z-index:1;text-align:start;padding:16px 22px;border-radius:99px;font-size:16px;color:var(--t3);transition:color .3s}
+.tabs button.on{color:var(--t1)}
+.tabs .drop{inset-inline:0;top:auto;bottom:auto;opacity:1;background:rgba(255,255,255,.06)}
+.tabs .drop::after{content:"";position:absolute;inset-block:12px;inset-inline-start:0;width:3px;border-radius:3px;background:linear-gradient(var(--blue),var(--violet));box-shadow:0 0 14px var(--glow-a)}
+.panel{min-height:470px}
+.panel .pic{border-radius:24px;overflow:hidden;aspect-ratio:16/9;background:var(--card);box-shadow:0 24px 60px -28px rgba(0,0,0,.7)}
+.panel .pic img{width:100%;height:100%;object-fit:cover}
+.panel ul{list-style:none;margin-top:28px;display:grid;gap:12px}
+.panel li{display:flex;gap:14px;align-items:center;color:var(--t2)}
+.panel li svg{flex:none;width:18px;height:18px;color:var(--sky);transform:scaleX(-1)}
+.panel .swap{transition:opacity .2s,translate .2s}
+.panel .swap.out{opacity:0;translate:0 10px}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px);align-items:center}
+.photo{position:relative;border-radius:30px;aspect-ratio:4/5;overflow:hidden;background:
+  radial-gradient(80% 70% at 70% 20%,rgba(124,200,255,.25),transparent 60%),
+  radial-gradient(90% 80% at 20% 90%,rgba(168,85,247,.45),transparent 65%),var(--card)}
+.photo .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--t3);font-size:14px;padding:24px}
+.photo .ph b{display:block;font-size:56px;font-weight:300;color:rgba(255,255,255,.18);line-height:1;margin-bottom:10px}
+.about h2{font-size:clamp(34px,4.4vw,56px);font-weight:600;color:var(--t1);margin:14px 0 22px;line-height:1.05}
+.about p{margin-bottom:16px;max-width:560px}
+.stats{display:flex;gap:36px;margin:30px 0 34px}
+.stats div{font-size:13px;color:var(--t3)}
+.stats b{display:block;font-size:34px;font-weight:600;color:var(--t1);font-variant-numeric:tabular-nums;line-height:1.1}
+
+/* ---------- portfolio ---------- */
+.player{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:16/9;background:#05060d;box-shadow:0 20px 50px -30px rgba(0,0,0,.6)}
+.player .blur{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(40px) brightness(.45) saturate(1.3)}
+.player video,.player .poster{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain}
+.player .poster{cursor:pointer}
+.player .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#0a0c18;z-index:2;transition:scale .45s var(--ease),opacity .3s;box-shadow:0 0 40px var(--glow-a)}
+.player .play:hover{scale:1.07}
+.player .play svg{width:26px;height:26px;margin-inline-start:4px}
+.player.playing .play,.player.playing .poster{opacity:0;pointer-events:none}
+.player .stage{position:absolute;inset:0;transition:opacity .25s,translate .25s}
+.player .stage.out{opacity:0;translate:-18px 0}
+.pager{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px 0 54px;font-size:14px;color:var(--t1)}
+.pager span{font-variant-numeric:tabular-nums;color:var(--t3)}
+.pager button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:background .3s,scale .12s}
+.pager button:hover{background:rgba(255,255,255,.08)}
+.pager button:active{scale:.94}
+.pager svg{width:18px;height:18px}
+.info{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px}
+.info h3{font-size:clamp(28px,3vw,40px);font-weight:500;color:var(--t1);line-height:1.15;margin:12px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips span{font-size:12px;letter-spacing:.02em;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--t1)}
+.credits{border-inline-start:1px solid var(--line);padding-inline-start:36px}
+.credits h4{font-size:26px;font-weight:500;color:var(--t1);margin-bottom:18px}
+.credits dl{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;font-size:14px}
+.credits dt{font-size:12px;letter-spacing:.02em;color:var(--t4);padding-top:3px}
+.credits dd{color:var(--t1);text-align:end}
+.info .swap{transition:opacity .2s,translate .2s}
+.info .swap.out{opacity:0;translate:0 10px}
+
+/* ---------- contact ---------- */
+.contact{margin-top:clamp(100px,14vw,170px);border-radius:30px;padding:clamp(48px,7vw,90px) 24px;text-align:center;background:
+  radial-gradient(60% 90% at 50% 120%,rgba(76,125,255,.35),transparent 70%),
+  radial-gradient(40% 70% at 85% -10%,rgba(168,85,247,.3),transparent 70%),var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
+.contact h2{font-size:clamp(34px,4.6vw,58px);font-weight:600;color:var(--t1);margin:14px 0 12px;line-height:1.1}
+.contact p{color:var(--t2);max-width:520px;margin:0 auto 34px}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+footer{padding:90px 0 40px;text-align:center}
+footer img{height:34px;width:auto;margin:0 auto 26px;opacity:.9}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 30px;font-size:13px;letter-spacing:.02em;color:var(--t3);margin-bottom:26px}
+footer nav a:hover{color:var(--t1)}
+footer small{font-size:12px;color:var(--t4)}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(8,10,28,.6);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.lb.open{opacity:1;pointer-events:auto}
+.lb video{width:min(1100px,100%);max-height:86vh;border-radius:20px;background:#000;scale:.92;transition:scale .45s cubic-bezier(.34,1.45,.64,1)}
+.lb.open video{scale:1}
+.lb .x{position:absolute;top:18px;inset-inline-end:18px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.lb .x svg{width:20px;height:20px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;translate:0 18px;transition:opacity .7s var(--ease),translate .7s var(--ease)}
+.rv.in{opacity:1;translate:0 0}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* ---------- mobile ---------- */
+@media (max-width:900px){
+  .links{display:none}
+  .burger{display:block}
+  .nav.menu .links{display:flex;flex-direction:column;position:absolute;top:70px;inset-inline:16px;padding:12px;border-radius:24px;background:rgba(14,17,34,.96);backdrop-filter:blur(18px)}
+  .nav.menu .links a{padding:14px 18px}
+  .nav.menu .drop{display:none}
+  .nav .gbtn{display:none}
+  .logos{flex-wrap:wrap;justify-content:center;gap:22px 30px}
+  .set img{height:calc(var(--h) * .78)}.track{animation-duration:36s}
+  .svc{grid-template-columns:1fr;gap:24px}
+  .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:2px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{white-space:nowrap;padding:12px 18px;font-size:14px}
+  .tabs .drop{inset-inline:auto;top:0;bottom:0}
+  .tabs .drop::after{display:none}
+  .panel{min-height:0}
+  .about{grid-template-columns:1fr}
+  .photo{aspect-ratio:1/1;max-height:420px}
+  .info{grid-template-columns:1fr;gap:34px}
+  .credits{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:28px}
+  .featured{aspect-ratio:auto;min-height:440px}
+  .featured::after{background:linear-gradient(to top,rgba(5,6,14,.92),rgba(5,6,14,.15) 75%)}
+  .player{aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:0s!important}
+  .rv{opacity:1;translate:none}
+}
+
+/* ---------- coffee theme = the site colours (Amit chose C2, 20.12). The blue-violet base stays for comparison: ?theme=blue ---------- */
+body.coffee{
+  /* v2 (20.12): less brown. Charcoal background like Sahil's, brown only in the soft glow */
+  --bg:#121211; --bg2:#161514; --card:#1b1a19; --card2:#22201e;
+  --t1:#f4f2ef; --t2:#cfcbc6; --t3:#9c9792; --t4:#706c68;
+  --blue:#b8916c; --violet:#5e4636; --sky:#ddc6aa;
+  --glow-a:rgba(184,145,108,.35); --glow-b:rgba(94,70,54,.35)}
+body.coffee .gbtn{background:#1d1b19;box-shadow:0 0 40px -6px rgba(190,150,110,.3),0 0 16px -6px rgba(130,95,65,.4)}
+body.coffee .gbtn:hover{box-shadow:0 0 54px -4px rgba(200,160,120,.42),0 0 20px -4px rgba(140,100,70,.5)}
+body.coffee .nav.solid{background:rgba(18,18,17,.74)}
+body.coffee .hero::after{background:
+  linear-gradient(to top,var(--bg) 2%,rgba(18,18,17,.6) 30%,rgba(18,18,17,.5) 60%,rgba(18,18,17,.75) 100%),
+  radial-gradient(70% 60% at 85% 100%,rgba(190,145,100,.1),transparent 70%)}
+body.coffee .featured::after{background:linear-gradient(to left,rgba(10,10,10,.82),rgba(10,10,10,.18) 65%)}
+body.coffee .player{background:#0c0c0b}
+body.coffee .player .play{color:#121211}
+body.coffee .photo{background:
+  radial-gradient(80% 70% at 70% 20%,rgba(221,198,170,.14),transparent 60%),
+  radial-gradient(90% 80% at 20% 90%,rgba(94,70,54,.35),transparent 65%),var(--card)}
+body.coffee .glow{filter:blur(80px) sepia(.85) saturate(1.15) hue-rotate(-10deg) brightness(.8);opacity:.6}
+body.coffee .lb{background:rgba(10,10,10,.65)}
+body.coffee .contact{background:
+  radial-gradient(60% 90% at 50% 120%,rgba(190,145,100,.16),transparent 70%),var(--bg2)}
+body.coffee .photo{background:
+  radial-gradient(70% 55% at 50% 38%,rgba(221,198,170,.16),transparent 70%),
+  radial-gradient(90% 60% at 50% 105%,rgba(150,110,80,.28),transparent 70%),var(--card)}
+.photo .me{position:absolute;inset:auto 0 0 0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+/* logo version B (20.12): two fixed rows like Amit's reference. ?logos=strip brings back the moving strip */
+.lgrid{display:flex;flex-direction:column;gap:24px;direction:ltr;padding-inline:clamp(0px,2vw,24px)}
+.lrow{display:flex;justify-content:space-between;align-items:center}
+.lrow span{flex:1;display:grid;place-items:center;height:40px}
+.lrow img{max-height:36px;max-width:min(96px,78%);width:auto;height:auto;opacity:.42;transition:opacity .45s var(--ease)}
+.lrow img:hover{opacity:.9}
+body:not(.strip) .hero::after{background:
+  linear-gradient(to top,var(--bg) 4%,rgba(18,18,17,.82) 18%,rgba(18,18,17,.55) 36%,rgba(18,18,17,.5) 60%,rgba(18,18,17,.75) 100%)}
+body:not(.strip) .marquee{display:none}
+body.strip .lgrid{display:none}
+@media (max-width:900px){.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}.lrow{display:contents}.lrow span{height:34px}.lrow img{max-height:30px}.lrow:last-child span:last-child{grid-column:2}}
+/* ---- logo versions (20.12). L1 = two moving rows = the chosen default. Others for comparison: ?logos=L2 | L3 | grid | strip ---- */
+.vL1,.vL2,.vL3{display:none}
+body.L1 .lgrid,body.L2 .lgrid,body.L3 .lgrid{display:none}
+body.L2 .logos{display:none}
+body.L1 .vL1{display:flex;flex-direction:column;gap:22px}
+body.L2 .vL2{display:block}
+body.L3 .vL3{display:flex}
+/* L1: two rows drifting in opposite directions */
+.mq{overflow:hidden;direction:ltr;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mtrack{display:flex;width:max-content;animation:marq 70s linear infinite}
+.mq.rev .mtrack{animation-direction:reverse;animation-duration:80s}
+.mq:hover .mtrack{animation-play-state:paused}
+.mset{display:flex;align-items:center}
+.mset span{width:clamp(120px,11vw,160px);height:40px;display:grid;place-items:center}
+.mset img,.vL3 img{max-height:32px;max-width:96px;width:auto;height:auto;opacity:.45;transition:opacity .45s var(--ease)}
+.mset img:hover,.vL3 img:hover{opacity:.95}
+/* L3: one calm static row, only the big names (like Sahil) */
+.vL3{direction:ltr;justify-content:space-between;align-items:center}
+.vL3 span{display:grid;place-items:center;height:44px}
+.vL3 img{max-height:36px;max-width:110px;opacity:.55}
+/* L2: logos leave the opening and get their own wall of soft tiles */
+.clients{padding:0 0 clamp(90px,12vw,150px)}
+.clients h2{font-size:clamp(26px,3vw,38px);font-weight:600;color:var(--t1);margin:12px 0 34px;line-height:1.2}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{height:110px;border-radius:24px;display:grid;place-items:center;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.05);transition:translate .45s var(--ease),background .45s var(--ease)}
+.tile img{max-height:42px;max-width:62%;width:auto;height:auto;opacity:.55;transition:opacity .45s var(--ease)}
+.tile:hover{translate:0 -3px;background:var(--card2)}
+.tile:hover img{opacity:1}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(3,1fr);gap:10px}.tile{height:78px;border-radius:18px}.tile img{max-height:30px}
+  .vL3{flex-wrap:wrap;justify-content:center;gap:14px 26px}.vL3 img{max-height:26px}.mset span{width:110px}.mset img{max-height:26px}}
+</style>
+</head>
+<body class="coffee L1">
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Efraty Studio"><img src="media/efraty_studio_logo_white.png" alt="Efraty Studio"></a>
+    <nav class="links" id="links">
+      <span class="drop" aria-hidden="true"></span>
+      <a href="#services">שירותים</a>
+      <a href="#about">עליי</a>
+      <a href="#work">עבודות</a>
+      <a href="#contact">צור קשר</a>
+    </nav>
+    <a class="gbtn small" href="#contact">בוא נדבר</a>
+    <button class="burger" id="burger" aria-label="תפריט"><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <video src="media/hero-loop.mp4?v=5" poster="media/showreel.jpg?v=5" autoplay muted loop playsinline preload="auto"></video>
+  <div class="wrap">
+    <div class="hero-main">
+    <div class="eyebrow rv"><i></i>EDITOR · MOTION · AI VIDEO</div>
+    <h1 class="rv d1">Most brands make ads.<span>We make moments.</span></h1>
+    <div class="cta rv d2">
+      <a class="gbtn" href="#work">לעבודות</a>
+      <button class="ghost" data-lb="media/showreel.mp4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>צפו בשואוריל</button>
+    </div>
+    </div>
+    <div class="logos rv d3" aria-label="לקוחות">
+      <div class="vL1"><div class="mq "><div class="mtrack"><div class="mset"><span><img src="media/logos/m-gong.png" alt="GONG" loading="lazy" draggable="false"></span><span><img src="media/logos/m-nice.png" alt="NICE" loading="lazy" draggable="false"></span><span><img src="media/logos/m-cognyte.png" alt="Cognyte" loading="lazy" draggable="false"></span><span><img src="media/logos/m-police.png" alt="משטרת ישראל" loading="lazy" draggable="false"></span><span><img src="media/logos/m-festigal.png" alt="פסטיגל 2026" loading="lazy" draggable="false"></span><span><img src="media/logos/m-monday.png" alt="monday" loading="lazy" draggable="false"></span><span><img src="media/logos/m-osherad.png" alt="אושר עד" loading="lazy" draggable="false"></span><span><img src="media/logos/m-omer-adam.png" alt="עומר אדם" loading="lazy" draggable="false"></span><span><img src="media/logos/m-peterpan.png" alt="פיטר פן" loading="lazy" draggable="false"></span></div><div class="mset" aria-hidden="true"><span><img src="media/logos/m-gong.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-nice.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-cognyte.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-police.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-festigal.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-monday.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-osherad.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-omer-adam.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-peterpan.png" alt="" loading="lazy" draggable="false"></span></div></div></div><div class="mq rev"><div class="mtrack"><div class="mset"><span><img src="media/logos/m-oftov.png" alt="עוף טוב" loading="lazy" draggable="false"></span><span><img src="media/logos/m-victory.png" alt="ויקטורי" loading="lazy" draggable="false"></span><span><img src="media/logos/m-fashionclub.png" alt="Fashion Club" loading="lazy" draggable="false"></span><span><img src="media/logos/m-imagine.png" alt="Imagine פסטיגל" loading="lazy" draggable="false"></span><span><img src="media/logos/m-veesh.png" alt="Veesh" loading="lazy" draggable="false"></span><span><img src="media/logos/m-yossi.png" alt="יוסי אברהמי" loading="lazy" draggable="false"></span><span><img src="media/logos/m-tomer.png" alt="תומר" loading="lazy" draggable="false"></span><span><img src="media/logos/m-spherepoint.png" alt="SpherePoint" loading="lazy" draggable="false"></span><span><img src="media/logos/m-feedbetter.png" alt="Feed Better" loading="lazy" draggable="false"></span></div><div class="mset" aria-hidden="true"><span><img src="media/logos/m-oftov.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-victory.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-fashionclub.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-imagine.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-veesh.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-yossi.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-tomer.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-spherepoint.png" alt="" loading="lazy" draggable="false"></span><span><img src="media/logos/m-feedbetter.png" alt="" loading="lazy" draggable="false"></span></div></div></div></div><div class="vL3"><span><img src="media/logos/m-gong.png" alt="GONG" loading="lazy" draggable="false"></span><span><img src="media/logos/m-nice.png" alt="NICE" loading="lazy" draggable="false"></span><span><img src="media/logos/m-cognyte.png" alt="Cognyte" loading="lazy" draggable="false"></span><span><img src="media/logos/m-police.png" alt="משטרת ישראל" loading="lazy" draggable="false"></span><span><img src="media/logos/m-festigal.png" alt="פסטיגל 2026" loading="lazy" draggable="false"></span><span><img src="media/logos/m-monday.png" alt="monday" loading="lazy" draggable="false"></span><span><img src="media/logos/m-osherad.png" alt="אושר עד" loading="lazy" draggable="false"></span></div><div class="lgrid"><div class="lrow"><span><img src="media/logos/m-veesh.png" alt="Veesh" loading="lazy"></span><span><img src="media/logos/m-tomer.png" alt="תומר" loading="lazy"></span><span><img src="media/logos/m-cognyte.png" alt="Cognyte" loading="lazy"></span><span><img src="media/logos/m-osherad.png" alt="אושר עד" loading="lazy"></span><span><img src="media/logos/m-oftov.png" alt="עוף טוב" loading="lazy"></span><span><img src="media/logos/m-police.png" alt="משטרת ישראל" loading="lazy"></span><span><img src="media/logos/m-imagine.png" alt="Imagine פסטיגל" loading="lazy"></span><span><img src="media/logos/m-yossi.png" alt="יוסי אברהמי" loading="lazy"></span><span><img src="media/logos/m-spherepoint.png" alt="SpherePoint" loading="lazy"></span></div><div class="lrow"><span><img src="media/logos/m-nice.png" alt="NICE" loading="lazy"></span><span><img src="media/logos/m-victory.png" alt="ויקטורי" loading="lazy"></span><span><img src="media/logos/m-festigal.png" alt="פסטיגל 2026" loading="lazy"></span><span><img src="media/logos/m-omer-adam.png" alt="עומר אדם" loading="lazy"></span><span><img src="media/logos/m-peterpan.png" alt="פיטר פן" loading="lazy"></span><span><img src="media/logos/m-monday.png" alt="monday" loading="lazy"></span><span><img src="media/logos/m-fashionclub.png" alt="Fashion Club" loading="lazy"></span><span><img src="media/logos/m-feedbetter.png" alt="Feed Better" loading="lazy"></span></div></div>
+      <div class="marquee"><div class="track"><div class="set"><img src="media/logos/m-gong.png" alt="GONG" style="--h:26px" draggable="false"><img src="media/logos/m-nice.png" alt="NICE" style="--h:33px" draggable="false"><img src="media/logos/m-festigal.png" alt="פסטיגל" style="--h:32px" draggable="false"><img src="media/logos/m-cognyte.png" alt="Cognyte" style="--h:27px" draggable="false"><img src="media/logos/m-police.png" alt="משטרת ישראל" style="--h:44px" draggable="false"><img src="media/logos/m-monday.png" alt="monday" style="--h:44px" draggable="false"><img src="media/logos/m-omer-adam.png" alt="עומר אדם" style="--h:34px" draggable="false"><img src="media/logos/m-osherad.png" alt="אושר עד" style="--h:33px" draggable="false"><img src="media/logos/m-peterpan.png" alt="פיטר פן" style="--h:32px" draggable="false"><img src="media/logos/m-oftov.png" alt="עוף טוב" style="--h:44px" draggable="false"><img src="media/logos/m-fashionclub.png" alt="Fashion Club" style="--h:24px" draggable="false"><img src="media/logos/m-victory.png" alt="ויקטורי" style="--h:32px" draggable="false"><img src="media/logos/m-veesh.png" alt="Veesh" style="--h:36px" draggable="false"><img src="media/logos/m-yossi.png" alt="יוסי אברהמי" style="--h:31px" draggable="false"></div><div class="set" aria-hidden="true"><img src="media/logos/m-gong.png" alt="" style="--h:26px" draggable="false"><img src="media/logos/m-nice.png" alt="" style="--h:33px" draggable="false"><img src="media/logos/m-festigal.png" alt="" style="--h:32px" draggable="false"><img src="media/logos/m-cognyte.png" alt="" style="--h:27px" draggable="false"><img src="media/logos/m-police.png" alt="" style="--h:44px" draggable="false"><img src="media/logos/m-monday.png" alt="" style="--h:44px" draggable="false"><img src="media/logos/m-omer-adam.png" alt="" style="--h:34px" draggable="false"><img src="media/logos/m-osherad.png" alt="" style="--h:33px" draggable="false"><img src="media/logos/m-peterpan.png" alt="" style="--h:32px" draggable="false"><img src="media/logos/m-oftov.png" alt="" style="--h:44px" draggable="false"><img src="media/logos/m-fashionclub.png" alt="" style="--h:24px" draggable="false"><img src="media/logos/m-victory.png" alt="" style="--h:32px" draggable="false"><img src="media/logos/m-veesh.png" alt="" style="--h:36px" draggable="false"><img src="media/logos/m-yossi.png" alt="" style="--h:31px" draggable="false"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="statement wrap">
+  <p class="rv">מהרעיון, דרך הצילום והאפקטים, ועד הגרסה הסופית שעולה לאוויר. <b>בואו נבנה משהו שאנשים יזכרו.</b></p>
+</section>
+
+<section class="clients wrap vL2" aria-label="לקוחות"><p class="eyebrow rv"><i></i>לקוחות ושותפים</p><h2 class="rv">סמכו עלינו עם הרגעים הגדולים שלהם</h2><div class="tiles"><div class="tile rv"><img src="media/logos/m-gong.png" alt="GONG" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-nice.png" alt="NICE" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-cognyte.png" alt="Cognyte" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-police.png" alt="משטרת ישראל" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-festigal.png" alt="פסטיגל 2026" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-monday.png" alt="monday" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-osherad.png" alt="אושר עד" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-omer-adam.png" alt="עומר אדם" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-peterpan.png" alt="פיטר פן" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-oftov.png" alt="עוף טוב" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-victory.png" alt="ויקטורי" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-fashionclub.png" alt="Fashion Club" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-imagine.png" alt="Imagine פסטיגל" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-veesh.png" alt="Veesh" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-yossi.png" alt="יוסי אברהמי" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-tomer.png" alt="תומר" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-spherepoint.png" alt="SpherePoint" loading="lazy" draggable="false"></div><div class="tile rv"><img src="media/logos/m-feedbetter.png" alt="Feed Better" loading="lazy" draggable="false"></div></div></section>
+
+
+
+<section class="wrap">
+  <div class="amb rv"><canvas class="glow" id="glowF" width="64" height="36" aria-hidden="true"></canvas>
+  <div class="featured" id="featured">
+    <img src="media/top-secret.jpg" alt="פסטיגל 26 TOP SECRET">
+    <div class="in">
+      <div class="eyebrow"><i></i>פרויקט נבחר</div>
+      <h2>פסטיגל 26 · TOP SECRET<span>קליפ שיר הנושא</span></h2>
+      <p><span class="ltr">1.7M+</span> צפיות ביוטיוב · בשיתוף פעולה מלא עם אהוד לוי</p>
+      <button class="ghost" id="featPlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>לצפייה</button>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="services">
+  <div class="head rv">
+    <div class="eyebrow"><i></i>שירותים</div>
+    <h2>הכול במקום אחד</h2>
+    <p>מהצילום ועד הגרסה הסופית, בלי לרוץ בין ספקים</p>
+  </div>
+  <div class="svc">
+    <div class="tabs rv" id="tabs">
+      <span class="drop" aria-hidden="true"></span>
+      <button class="on" data-i="0">פרסומות AI</button>
+      <button data-i="1">מושן גרפיק</button>
+      <button data-i="2">תוכן למופעים</button>
+      <button data-i="3">עריכת וידאו</button>
+      <button data-i="4">סרטי תדמית</button>
+    </div>
+    <div class="panel rv d1">
+      <div class="swap" id="svcPanel">
+        <div class="pic"><img id="svcImg" src="media/svc-ai.jpg?v=4" alt=""></div>
+        <ul id="svcList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="about">
+  <div class="about">
+    <div class="photo rv"><img class="me" src="media/amit-cutout.webp?v=2" alt="עמית אפרתי" loading="lazy"></div>
+    <div>
+      <div class="eyebrow rv"><i></i>עליי</div>
+      <h2 class="rv d1">נעים מאוד, עמית</h2>
+      <p class="rv d1">אני עמית אפרתי, ו‑Efraty Studio הוא הסטודיו שלי. אני עורך וידאו ואיש מושן, ומהראשונים בארץ שהכניסו AI לפרסומות ולהפקות במה אמיתיות.</p>
+      <p class="rv d2">אני משלב צילום אמיתי עם אפקטים מבוססי AI ועם עריכה קלאסית, כדי שתקבלו פרסומת שנראית כמו הפקה גדולה, בלוח זמנים ובתקציב של היום.</p>
+      <div class="stats rv d2">
+        <div><b class="ltr" data-count="14">0</b>מותגים ולקוחות</div>
+        <div><b class="ltr" data-count="1.7" data-suffix="M+">0</b>צפיות לקליפ אחד</div>
+      </div>
+      <div class="cta rv d3">
+        <a class="gbtn" href="#contact">בוא נדבר</a>
+        <button class="ghost" data-lb="media/showreel.mp4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>שואוריל</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="work">
+  <div class="head rv">
+    <div class="eyebrow"><i></i>עבודות</div>
+    <h2>כמה מהעבודות שלי</h2>
+    <p>לא מאמינים? תראו בעצמכם</p>
+  </div>
+  <div class="amb rv"><canvas class="glow" id="glowP" width="64" height="36" aria-hidden="true"></canvas>
+  <div class="player" id="player">
+    <div class="stage" id="stage"></div>
+  </div>
+  </div>
+  <div class="pager">
+    <button id="next" aria-label="העבודה הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    עבודה <span id="count" class="ltr">1/4</span>
+    <button id="prev" aria-label="העבודה הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="info">
+    <div class="swap" id="infoA"></div>
+    <aside class="credits swap" id="infoB"></aside>
+  </div>
+</section>
+
+<section class="wrap" id="contact">
+  <div class="contact rv">
+    <div class="eyebrow"><i></i>צור קשר</div>
+    <h2>יש לכם פרסומת בראש?</h2>
+    <p>ספרו לי מה אתם רוצים לראות, ונבנה את זה ביחד: מהרעיון ועד הגרסה הסופית.</p>
+    <div class="row">
+      <a class="gbtn" href="https://wa.me/972544379102?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A4%D7%92%D7%99%D7%A9%D7%94" target="_blank" rel="noopener">דברו איתי בוואטסאפ</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <img src="media/efraty_studio_logo_white.png" alt="Efraty Studio">
+  <nav><a href="#services">שירותים</a><a href="#about">עליי</a><a href="#work">עבודות</a><a href="#contact">צור קשר</a></nav>
+  <small>© <span class="ltr">2026</span> Efraty Studio. כל הזכויות שמורות.</small>
+</footer>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="x" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <video controls playsinline></video>
+</div>
+
+<script>
+{const m=location.search.match(/logos=(L[123]|grid|strip)/);if(m){document.body.classList.remove('L1');if(m[1][0]==='L')document.body.classList.add(m[1])}}
+if(/logos=strip/.test(location.search))document.body.classList.add('strip');
+if(/theme=blue/.test(location.search))document.body.classList.remove('coffee');
+if(/shot/.test(location.search))document.head.insertAdjacentHTML('beforeend','<style>.rv{opacity:1!important;translate:none!important;transition:none!important}</style>');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* droplet: leading edge first, trailing edge follows */
+function droplet(box, items, horizontal){
+  const d=box.querySelector('.drop'); let cur=null;
+  function go(el, instant){
+    if(!el){d.style.opacity=0;cur=null;return}
+    const a=horizontal?'left':'top', b=horizontal?'width':'height';
+    const pos=horizontal?el.offsetLeft:el.offsetTop, size=horizontal?el.offsetWidth:el.offsetHeight;
+    const prev=cur?(horizontal?cur.offsetLeft:cur.offsetTop):pos, fwd=pos>prev;
+    const lead='.34s cubic-bezier(.33,1,.68,1)', trail='.6s cubic-bezier(.22,1,.36,1) .06s';
+    if(instant||!cur){d.style.transition='opacity .3s'}
+    else if(horizontal){d.style.transition=`opacity .3s, left ${fwd?trail:lead}, width ${fwd?lead:trail}`}
+    else{d.style.transition=`opacity .3s, top ${fwd?trail:lead}, height ${fwd?lead:trail}`}
+    d.style[a]=pos+'px'; d.style[b]=size+'px'; d.style.opacity=1; cur=el;
+  }
+  return go;
+}
+
+/* nav */
+const nav=$('#nav'), links=$$('#links a'), navDrop=droplet($('#links'),links,true);
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+$('#burger').onclick=()=>nav.classList.toggle('menu');
+links.forEach(a=>a.addEventListener('click',()=>nav.classList.remove('menu')));
+const secs=['services','about','work','contact'].map(id=>document.getElementById(id));
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));
+  navDrop(links.find(l=>l.classList.contains('on')));
+}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+new IntersectionObserver(([e])=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));navDrop(null)}},{threshold:.5}).observe($('#top'));
+
+/* reveal */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>ro.observe(el));
+
+/* count up */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
+  const el=e.target,to=+el.dataset.count,suf=el.dataset.suffix||'',dec=to%1?1:0,t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/1100),v=to*(1-Math.pow(1-p,4));el.textContent=v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)})(t0);
+}),{threshold:.6});
+$$('[data-count]').forEach(el=>co.observe(el));
+
+/* services */
+const SVC=[
+ {img:'svc-ai',li:['צילום אמיתי ואפקטים מבוססי AI באותו שוט','עולמות, דמויות ולוקיישנים בלי הפקה ענקית','מקונספט ועד גרסה מוכנה לשידור']},
+ {img:'svc-motion',li:['אנימציה ללוגו, לכותרות ולמוצר','גרפיקה שזזה בקצב של המוזיקה','גרסאות לכל פורמט: 16:9, 9:16 ומרובע']},
+ {img:'svc-shows',li:['מסכי ענק להפקות במה ואירועים','קליפים לשירי נושא','עבודה צמודה עם הבמאי וההפקה']},
+ {img:'svc-edit',li:['עריכה שמספרת סיפור ונבנית על הקצב','צבע, סאונד וגרסאות לרשתות','סבבי תיקונים מסודרים וברורים']},
+ {img:'svc-brand',li:['סרטי תדמית והדרכה לחברות','מתסריט ועד הגרסה הסופית','שפה ויזואלית אחת לכל הסרטים של המותג']},
+];
+const tabs=$$('#tabs button'), tabDrop=droplet($('#tabs'),tabs,innerWidth<=900), panel=$('#svcPanel');
+let svcI=0;
+function fillSvc(i){$('#svcImg').src='media/'+SVC[i].img+'.jpg?v=4';$('#svcList').innerHTML=SVC[i].li.map(t=>`<li>${ARROW}${t}</li>`).join('')}
+fillSvc(0);
+tabs.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===svcI)return;svcI=i;
+  tabs.forEach(x=>x.classList.toggle('on',x===b));tabDrop(b);
+  panel.classList.add('out');setTimeout(()=>{fillSvc(i);panel.classList.remove('out')},200);
+});
+
+/* ambient glow: paint the picture (or the playing video) small, CSS blurs it */
+function glowFrom(cv,el,alpha){const c=cv.getContext('2d'),w=el.videoWidth||el.naturalWidth,h=el.videoHeight||el.naturalHeight;if(!w)return;
+  const k=Math.max(cv.width/w,cv.height/h);c.globalAlpha=alpha||1;try{c.drawImage(el,(cv.width-w*k)/2,(cv.height-h*k)/2,w*k,h*k)}catch(e){}}
+function glowImg(cv,src){const im=new Image();im.onload=()=>{let n=0;(function f(){glowFrom(cv,im,.18);if(++n<14)requestAnimationFrame(f)})()};im.src=src}
+let glowRaf=0;
+function glowTrack(cv,v){cancelAnimationFrame(glowRaf);let last=0;(function f(t){if(t-last>66){glowFrom(cv,v,.35);last=t}if(!v.paused&&!v.ended)glowRaf=requestAnimationFrame(f)})(0)}
+const glowF=$('#glowF'), glowP=$('#glowP');
+glowImg(glowF,'media/top-secret.jpg');
+
+/* portfolio */
+const WORK=[
+ {title:'פסטיגל 26 · TOP SECRET<br>קליפ שיר הנושא',kind:'קליפ',chips:['עריכה','AI VFX'],poster:'top-secret.jpg',yt:'TYyrguW13ls',
+  text:['קליפ שיר הנושא של פסטיגל 2026, עם יותר מ‑1.7 מיליון צפיות ביוטיוב.','בשיתוף פעולה מלא עם אהוד לוי.'],
+  cr:[['לקוח','פסטיגל'],['שנה','2026'],['שיתוף פעולה','אהוד לוי']]},
+ {title:'קסם של פסטיגל',kind:'AI למופע',chips:['AI VFX','עריכה'],poster:'kesem-festigal.jpg',src:'kesem-festigal.mp4',
+  text:['כל סצנה מהצילום המקורי, ומתחתיה הגרסה שנבנתה ב‑AI.','אותם שחקנים, אותה תנועה, עולם חדש לגמרי סביבם.'],
+  cr:[['לקוח','פסטיגל'],['תפקיד','AI VFX ועריכה']]},
+ {title:'פיטר פן',kind:'הפקת במה',chips:['AI VFX','מסכים'],poster:'peter-pan.jpg',src:'peter-pan.mp4',
+  text:['אפקטים מבוססי AI להפקת הבמה: מעוף מעל הבמה, אש, ספינת פיראטים.','אותו פריים, לפני ואחרי. בשיתוף פעולה מלא עם אהוד לוי.'],
+  cr:[['הפקה','פיטר פן'],['תפקיד','AI VFX'],['שיתוף פעולה','אהוד לוי']]},
+ {title:'פסטיגל 2026',kind:'מאחורי הקלעים',chips:['AI VFX','לפני ואחרי'],poster:'festigal-2026.jpg',src:'festigal-2026.mp4',
+  text:['הצילום מהסט, ומתחתיו אותו שוט אחרי העבודה.','לייזרים, חללים, תאורה ועולם שלם שנבנה סביב השחקנים. בשיתוף פעולה מלא עם אהוד לוי.'],
+  cr:[['לקוח','פסטיגל'],['שנה','2026'],['שיתוף פעולה','אהוד לוי']]},
+];
+let wi=0; const player=$('#player'), stage=$('#stage');
+function renderWork(i){
+  const w=WORK[i]; player.classList.remove('playing');
+  stage.innerHTML=`<img class="blur" src="media/${w.poster}" alt=""><img class="poster" src="media/${w.poster}" alt=""><button class="play" aria-label="ניגון"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>`;
+  stage.querySelector('.play').onclick=stage.querySelector('.poster').onclick=()=>playWork(w);
+  cancelAnimationFrame(glowRaf); glowImg(glowP,'media/'+w.poster);
+  $('#count').textContent=(i+1)+'/'+WORK.length;
+  $('#infoA').innerHTML=`<div class="eyebrow"><i></i>${w.kind}</div><h3>${w.title}</h3><div class="chips">${w.chips.map(c=>`<span>${c}</span>`).join('')}</div>${w.text.map(t=>`<p>${t}</p>`).join('')}`;
+  $('#infoB').innerHTML=`<h4>קרדיטים</h4><dl>${w.cr.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+}
+function playWork(w){
+  player.classList.add('playing');
+  if(w.yt){const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&modestbranding=1`;f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3';stage.appendChild(f)}
+  else{const v=document.createElement('video');v.src='media/'+w.src;v.controls=true;v.playsInline=true;v.autoplay=true;v.style.zIndex=3;v.addEventListener('play',()=>glowTrack(glowP,v));stage.appendChild(v)}
+}
+function step(d){
+  wi=(wi+d+WORK.length)%WORK.length;
+  [stage,$('#infoA'),$('#infoB')].forEach(el=>el.classList.add('out'));
+  setTimeout(()=>{renderWork(wi);[stage,$('#infoA'),$('#infoB')].forEach(el=>el.classList.remove('out'))},250);
+}
+$('#next').onclick=()=>step(1); $('#prev').onclick=()=>step(-1);
+renderWork(0);
+
+/* featured: plays the same clip in place */
+$('#featPlay').onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/TYyrguW13ls?autoplay=1&rel=0&modestbranding=1';f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;$('#featured').appendChild(f)};
+
+/* lightbox */
+const lb=$('#lb'), lbv=lb.querySelector('video');
+$$('[data-lb]').forEach(b=>b.onclick=()=>{lbv.src=b.dataset.lb;lb.classList.add('open');lb.setAttribute('aria-hidden','false');lbv.play().catch(()=>{})});
+function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');lbv.pause()}
+lb.onclick=e=>{if(e.target===lb||e.target.closest('.x'))closeLb()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+/* re-measure droplets once fonts land */
+document.fonts.ready.then(()=>{tabDrop(tabs.find(t=>t.classList.contains('on')),true)});
+addEventListener('resize',()=>tabDrop(tabs.find(t=>t.classList.contains('on')),true));
+</script>
+</body>
+</html>
